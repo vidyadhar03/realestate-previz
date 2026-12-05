@@ -2,7 +2,7 @@
 
 A media-driven mobile booking journey. The page shows pre-rendered stills and video transitions only. It has no 3D runtime, no WebGL and no model loading.
 
-It runs locally only. It has no backend, the booking is simulated, and no payment is taken.
+It is a static site with no backend. The booking is simulated and no payment is taken. The Blender previz is live at https://realestate-previz-epr.pages.dev.
 
 ```
 Exterior (master / side / aerial) → Floor select (on the master still) → Corridor (door hotspots)
@@ -133,6 +133,8 @@ The end-to-end tests check every animation frame for blank or black frames durin
 
 They also save screenshots of each step at each viewport to `test-results/screens/`.
 
+To run the same suite against a deployed site, set `E2E_BASE_URL`, e.g. `E2E_BASE_URL=https://realestate-previz-epr.pages.dev npx playwright test`. No local server is started then.
+
 Playwright's bundled Chromium cannot play H.264, so the Android project uses the installed Google Chrome (`channel: 'chrome'`).
 
 ## Deployment (Cloudflare Pages, free)
@@ -142,7 +144,7 @@ One repository and one codebase produce two independent static sites. Each Cloud
 | | Blender previz (live) | AI photoreal (later) |
 |---|---|---|
 | Pages project | `realestate-previz` | `realestate-photoreal` |
-| URL | `https://realestate-previz.pages.dev` | `https://realestate-photoreal.pages.dev` |
+| URL | `https://realestate-previz-epr.pages.dev` | `https://realestate-photoreal<suffix>.pages.dev` (Cloudflare shows the final address after the first deploy) |
 | Environment variable | `VITE_ASSET_SET=blender` | `VITE_ASSET_SET=photoreal` |
 | Media shipped | `media/blender/` only | `media/photoreal/` only |
 
@@ -160,6 +162,7 @@ These are static assets only:
 
 - no Pages Functions, Workers, KV, R2, D1 or Stream, and no custom domain;
 - `public/_headers` sets the cache headers;
+- `public/404.html` makes unknown paths (including a missing media file) return a real 404 instead of the app shell. The app never changes the URL path, so nothing relies on the fallback;
 - Cloudflare's Pages Free limits are 500 builds a month, 20,000 files and 25 MiB per file.
 
 The Blender site uses 91 files; its largest is 2.4 MiB.
@@ -179,6 +182,8 @@ npm ci && npm test && npm run build:blender && npm run verify:media
 3. Set the project name to `realestate-photoreal` and use the build settings above.
 4. Add the environment variable `VITE_ASSET_SET` = `photoreal` for Production. Add it for Preview too if you want preview deployments.
 5. Click **Save and Deploy**.
+
+Cloudflare adds a short suffix to the `*.pages.dev` subdomain when the plain name is taken (the Blender site got `-epr`). Use the address the dashboard shows.
 
 If `public/media/photoreal/` is missing or incomplete, this build fails with the list of missing files, and the Blender site is unaffected.
 
