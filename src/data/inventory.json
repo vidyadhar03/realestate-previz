@@ -1,0 +1,24 @@
+{
+  "hotel": "The Grand Hotel",
+  "floors": { "min": 1, "max": 14 },
+  "roomNumber": "{floor}{index:02}",
+  "slots": [
+    { "slot": "A", "index": 1, "category": "corner-deluxe", "view": "Marina & skyline", "wing": "West" },
+    { "slot": "B", "index": 2, "category": "deluxe", "view": "Sea view", "wing": "West" },
+    { "slot": "C", "index": 3, "category": "deluxe", "view": "Sea view", "wing": "East" },
+    { "slot": "D", "index": 4, "category": "corner-deluxe", "view": "Marina & sunrise", "wing": "East" }
+  ],
+  "categories": {
+    "deluxe": { "name": "Deluxe Suite", "bed": "King", "sizeM2": 57, "maxGuests": 3, "features": ["Private balcony", "Floor-to-ceiling glass", "Walk-in shower & bath"] },
+    "corner-deluxe": { "name": "Corner Deluxe Suite", "bed": "King", "sizeM2": 57, "maxGuests": 3, "features": ["Wraparound balcony", "Dual-aspect views", "Walk-in shower & bath"] }
+  },
+  "unavailable": [
+    { "floor": 2, "slot": "A" },
+    { "floor": 3, "slot": "D" },
+    { "floor": 7, "slot": "A" },
+    { "floor": 9, "slot": "C" },
+    { "floor": 11, "slot": "D" },
+    { "floor": 12, "slot": "C" },
+    { "floor": 14, "slot": "D" }
+  ]
+}

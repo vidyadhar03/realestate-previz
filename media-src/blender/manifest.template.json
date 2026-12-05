@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "assetSet": {
+    "id": "blender",
+    "label": "Blender placeholders",
+    "description": "Low-poly Blender stills and transition previews used until the photoreal set is delivered.",
+    "frame": {
+      "width": 1080,
+      "height": 1920
+    }
+  },
+  "initialNode": "ext.master",
+  "nodes": {
+    "ext.master": {
+      "screen": "exterior",
+      "view": "master",
+      "title": "Master view",
+      "still": {
+        "source": "renders/master_view.png"
+      },
+      "actions": [
+        {
+          "id": "view.master",
+          "label": "Master",
+          "route": []
+        },
+        {
+          "id": "view.side",
+          "label": "Side",
+          "route": [
+            {
+              "edge": "master_to_side"
+            }
+          ]
+        },
+        {
+          "id": "view.aerial",
+          "label": "Aerial",
+          "route": [
+            {
+              "edge": "master_to_aerial"
+            }
+          ]
+        },
+        {
+          "id": "explore",
+          "label": "Explore your stay",
+          "route": [
+            {
+              "edge": "master_to_floors"
+            }
+          ]
+        }
+      ],
+      "back": null
+    },
+    "ext.side": {
+      "screen": "exterior",
+      "view": "side",
+      "title": "Side view",
+      "still": {
+        "source": "renders/side_view.png"
+      },
+      "actions": [
+        {
+          "id": "view.master",
+          "label": "Master",
+          "route": [
+            {
+              "edge": "side_to_master"
+            }
+          ]
+        },
+        {
+          "id": "view.side",
+          "label": "Side",
+          "route": []
+        },
+        {
+          "id": "view.aerial",
+          "label": "Aerial",
+          "route": [
+            {
+              "edge": "side_to_master",
+              "playbackRate": 1.5
+            },
+            {
+              "edge": "master_to_aerial",
+              "playbackRate": 1.5
+            }
+          ]
+        },
+        {
+          "id": "explore",
+          "label": "Explore your stay",
+          "route": [
+            {
+              "edge": "side_to_master",
+              "playbackRate": 1.5
+            },
+            {
+              "edge": "master_to_floors"
+            }
+          ]
+        }
+      ],
+      "back": {
+        "route": [
+          {
+            "edge": "side_to_master"
+          }
+        ]
+      }
+    },
+    "ext.aerial": {
+      "screen": "exterior",
+      "view": "aerial",
+      "title": "Aerial view",
+      "still": {
+        "source": "renders/aerial_view.png"
+      },
+      "actions": [
+        {
+          "id": "view.master",
+          "label": "Master",
+          "route": [
+            {
+              "edge": "aerial_to_master"
+            }
+          ]
+        },
+        {
+          "id": "view.side",
+          "label": "Side",
+          "route": [
+            {
+              "edge": "aerial_to_master",
+              "playbackRate": 1.5
+            },
+            {
+              "edge": "master_to_side",
+              "playbackRate": 1.5
+            }
+          ]
+        },
+        {
+          "id": "view.aerial",
+          "label": "Aerial",
+          "route": []
+        },
+        {
+          "id": "explore",
+          "label": "Explore your stay",
+          "route": [
+            {
+              "edge": "aerial_to_master",
+              "playbackRate": 1.5
+            },
+            {
+              "edge": "master_to_floors"
+            }
+          ]
+        }
+      ],
+      "back": {
+        "route": [
+          {
+            "edge": "aerial_to_master"
+          }
+        ]
+      }
+    },
+    "ext.floors": {
+      "screen": "floorSelect",
+      "title": "Choose your floor",
+      "still": {
+        "sameAs": "ext.master"
+      },
+      "hotspots": {
+        "from": "floors"
+      },
+      "actions": [
+        {
+          "id": "confirmFloor",
+          "label": "Explore floor",
+          "requires": [
+            "floor"
+          ],
+          "route": [
+            {
+              "edge": "floors_to_corridor"
+            }
+          ]
+        }
+      ],
+      "back": {
+        "route": [
+          {
+            "edge": "floors_to_master"
+          }
+        ]
+      }
+    },
+    "floor.corridor": {
+      "screen": "corridor",
+      "title": "Choose your suite",
+      "still": {
+        "source": "renders/room_tour_refs/previews/stills/corridor_start.png"
+      },
+      "hotspots": {
+        "from": "doors"
+      },
+      "actions": [
+        {
+          "id": "tourSuite",
+          "label": "Tour suite",
+          "requires": [
+            "floor",
+            "room"
+          ],
+          "route": [
+            {
+              "edge": "corridor_to_suite"
+            }
+          ]
+        }
+      ],
+      "back": {
+        "route": [
+          {
+            "edge": "corridor_to_floors"
+          }
+        ]
+      }
+    },
+    "suite.window": {
+      "screen": "suite",
+      "title": "Waterfront view",
+      "still": {
+        "source": "renders/room_tour_refs/previews/stills/suite_window_final.png"
+      },
+      "actions": [
+        {
+          "id": "replay",
+          "label": "Replay tour",
+          "route": [
+            {
+              "edge": "suite_to_corridor_quick"
+            },
+            {
+              "edge": "corridor_to_suite"
+            }
+          ]
+        },
+        {
+          "id": "editFloor",
+          "label": "Change floor",
+          "route": [
+            {
+              "edge": "suite_to_floors"
+            }
+          ]
+        },
+        {
+          "id": "startOver",
+          "label": "Return to the hotel",
+          "route": [
+            {
+              "edge": "suite_to_master"
+            }
+          ]
+        }
+      ],
+      "back": {
+        "route": [
+          {
+            "edge": "suite_to_corridor"
+          }
+        ]
+      }
+    }
+  },
+  "edges": {
+    "master_to_side": {
+      "from": "ext.master",
+      "to": "ext.side",
+      "kind": "video",
+      "video": {
+        "source": "transitions/master_to_side.mp4",
+        "op": "faststart"
+      }
+    },
+    "side_to_master": {
+      "from": "ext.side",
+      "to": "ext.master",
+      "kind": "video",
+      "video": {
+        "source": "transitions/master_to_side.mp4",
+        "op": "reverse"
+      }
+    },
+    "master_to_aerial": {
+      "from": "ext.master",
+      "to": "ext.aerial",
+      "kind": "video",
+      "video": {
+        "source": "transitions/master_to_aerial.mp4",
+        "op": "faststart"
+      }
+    },
+    "aerial_to_master": {
+      "from": "ext.aerial",
+      "to": "ext.master",
+      "kind": "video",
+      "video": {
+        "source": "transitions/master_to_aerial.mp4",
+        "op": "reverse"
+      }
+    },
+    "master_to_floors": {
+      "from": "ext.master",
+      "to": "ext.floors",
+      "kind": "ui"
+    },
+    "floors_to_master": {
+      "from": "ext.floors",
+      "to": "ext.master",
+      "kind": "ui"
+    },
+    "floors_to_corridor": {
+      "from": "ext.floors",
+      "to": "floor.corridor",
+      "kind": "video",
+      "video": {
+        "source": "transitions/exterior_to_corridor.mp4",
+        "op": "copy"
+      },
+      "startBlendMs": 450,
+      "skippable": true,
+      "note": "First frame comes from the Floor 5 scene (a few suites lit); a 450 ms blend from the master still hides the lighting change.",
+      "caption": {
+        "text": "Floor {floor}",
+        "sub": "The Grand Hotel",
+        "fromS": 6.4,
+        "toS": 9.8
+      }
+    },
+    "corridor_to_floors": {
+      "from": "floor.corridor",
+      "to": "ext.floors",
+      "kind": "dip",
+      "durationMs": 600
+    },
+    "corridor_to_suite": {
+      "from": "floor.corridor",
+      "to": "suite.window",
+      "kind": "video",
+      "video": {
+        "source": "transitions/corridor_to_balcony.mp4",
+        "op": "copy"
+      },
+      "skippable": true,
+      "caption": {
+        "text": "Suite {room}",
+        "sub": "{category}",
+        "fromS": 1.2,
+        "toS": 4.6
+      }
+    },
+    "suite_to_corridor": {
+      "from": "suite.window",
+      "to": "floor.corridor",
+      "kind": "dip",
+      "durationMs": 600
+    },
+    "suite_to_corridor_quick": {
+      "from": "suite.window",
+      "to": "floor.corridor",
+      "kind": "dip",
+      "durationMs": 380
+    },
+    "suite_to_floors": {
+      "from": "suite.window",
+      "to": "ext.floors",
+      "kind": "dip",
+      "durationMs": 700
+    },
+    "suite_to_master": {
+      "from": "suite.window",
+      "to": "ext.master",
+      "kind": "dip",
+      "durationMs": 900
+    }
+  },
+  "preload": {
+    "ext.master": [
+      "floors_to_corridor",
+      "master_to_side",
+      "master_to_aerial"
+    ],
+    "ext.side": [
+      "side_to_master",
+      "floors_to_corridor",
+      "master_to_aerial"
+    ],
+    "ext.aerial": [
+      "aerial_to_master",
+      "floors_to_corridor",
+      "master_to_side"
+    ],
+    "ext.floors": [
+      "floors_to_corridor"
+    ],
+    "floor.corridor": [
+      "corridor_to_suite"
+    ],
+    "suite.window": [
+      "corridor_to_suite"
+    ]
+  }
+}

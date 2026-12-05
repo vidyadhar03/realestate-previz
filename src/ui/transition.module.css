@@ -1,0 +1,72 @@
+.loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.loading[data-on='true'] {
+  opacity: 1;
+}
+.loading span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  transform-origin: left;
+  transition: transform 0.3s linear;
+}
+
+.caption {
+  position: absolute;
+  left: var(--pad);
+  bottom: calc(var(--sab) + 44px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
+}
+.caption[data-on='true'] {
+  opacity: 1;
+  transform: none;
+}
+.capSub {
+  font-size: 9.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.capText {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.skip {
+  position: absolute;
+  right: 12px;
+  bottom: calc(var(--sab) + 30px);
+  padding: 14px 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 227, 0.7);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+  pointer-events: none !important;
+}
+.skip[data-on='true'] {
+  opacity: 1;
+  pointer-events: auto !important;
+}
+.skip::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 5px;
+  background: rgba(212, 175, 103, 0.6);
+}

@@ -1,0 +1,17 @@
+{
+  "currency": "USD",
+  "locale": "en-US",
+  "baseRates": { "deluxe": 320, "corner-deluxe": 360 },
+  "referenceFloor": 5,
+  "floorPremiumPerFloor": 0.02,
+  "weekendNights": [5, 6],
+  "weekendMultiplier": 1.15,
+  "includedGuests": 2,
+  "extraGuestPerNight": 40,
+  "minNights": 1,
+  "maxNights": 30,
+  "bookingWindowDays": 365,
+  "defaultStay": { "checkIn": "2027-01-12", "checkOut": "2027-01-15" },
+  "defaultGuests": 2,
+  "taxesIncluded": true
+}

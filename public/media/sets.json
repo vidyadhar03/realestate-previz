@@ -1,0 +1,10 @@
+{
+ "default": "blender",
+ "sets": [
+  {
+   "id": "blender",
+   "label": "Blender placeholders",
+   "manifest": "media/blender/manifest.json"
+  }
+ ]
+}

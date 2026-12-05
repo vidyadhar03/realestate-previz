@@ -1,0 +1,28 @@
+# dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# offline hotspot intermediates (Blender id-map rasters and debug overlays); hotspots.json + mattes are kept
+media-src/*/hotspots/*.npz
+media-src/*/hotspots/overlay_*.png
+
+# raw incoming media for a set (only the web-ready output in public/media/<set>/ is committed)
+media-src/*/incoming/*
+!media-src/*/incoming/.gitkeep
+
+# local / editor / OS
+.claude/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.wrangler/

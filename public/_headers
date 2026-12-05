@@ -1,0 +1,12 @@
+# Cloudflare Pages static headers (free tier, no Functions)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/media/sets.json
+  Cache-Control: no-cache
+/media/*/manifest.json
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

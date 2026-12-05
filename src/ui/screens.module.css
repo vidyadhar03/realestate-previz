@@ -1,0 +1,119 @@
+/* ---------- shared screen layout ---------- */
+.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: calc(var(--sat) + 22px) var(--pad) 0;
+}
+.bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 var(--pad) calc(var(--sab) + 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.barTitle {
+  flex: 1;
+  text-align: center;
+}
+.barTitle h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 23px;
+  margin: 4px 0 0;
+  line-height: 1.1;
+}
+.barSpacer {
+  width: 40px;
+}
+
+/* ---------- brand ---------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  animation: brandIn 1.2s var(--ease) both;
+}
+.brandName {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 27px;
+  letter-spacing: 0.34em;
+  margin-right: -0.34em;
+  line-height: 1;
+}
+.brandRule {
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+.brandSub {
+  font-size: 8.5px;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  color: var(--gold);
+}
+@keyframes brandIn {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+}
+
+/* ---------- exterior ---------- */
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ivory-dim);
+  margin: 0 0 18px;
+  text-align: center;
+  text-shadow: 0 1px 12px rgba(6, 8, 14, 0.9), 0 0 2px rgba(6, 8, 14, 0.6);
+}
+.views {
+  display: flex;
+  gap: 26px;
+  margin-bottom: 22px;
+}
+.view {
+  position: relative;
+  text-shadow: 0 1px 10px rgba(6, 8, 14, 0.9);
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: rgba(245, 239, 227, 0.58);
+  padding: 10px 2px;
+  transition: color 0.3s;
+}
+.view::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 4px;
+  height: 1px;
+  background: var(--gold);
+  transition: left 0.45s var(--ease), right 0.45s var(--ease);
+}
+.view[data-current='true'] {
+  color: var(--ivory);
+}
+.view[data-current='true']::after {
+  left: 0;
+  right: 0;
+}
+.explore {
+  min-width: 248px;
+}

@@ -1,0 +1,32 @@
+{
+ "master_to_side": {
+  "startSsim": 0.9863,
+  "endSsim": 0.9833,
+  "startBlendMs": 0
+ },
+ "side_to_master": {
+  "startSsim": 0.9825,
+  "endSsim": 0.9844,
+  "startBlendMs": 0
+ },
+ "master_to_aerial": {
+  "startSsim": 0.9863,
+  "endSsim": 0.9896,
+  "startBlendMs": 0
+ },
+ "aerial_to_master": {
+  "startSsim": 0.9887,
+  "endSsim": 0.9844,
+  "startBlendMs": 0
+ },
+ "floors_to_corridor": {
+  "startSsim": 0.9452,
+  "endSsim": 0.9872,
+  "startBlendMs": 450
+ },
+ "corridor_to_suite": {
+  "startSsim": 0.9893,
+  "endSsim": 0.9865,
+  "startBlendMs": 0
+ }
+}
